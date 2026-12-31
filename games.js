@@ -70,5 +70,13 @@ window.CAMP_GAMES = [
     image: "images/fishing.jpg",
     color: "pink",
     status: "live"
+  },
+  {
+    name: "Wagons to Willamette",
+    blurb: "Lead your wagon party west on the Oregon Trail.",
+    url: "https://trail.campcuriosity.com",
+    image: "https://raw.githubusercontent.com/PicklBalR1965/oregon-trail/main/img/share.png",
+    color: "orange",
+    status: "live"
   }
 ];
