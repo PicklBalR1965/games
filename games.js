@@ -67,7 +67,7 @@ window.CAMP_GAMES = [
     name: "Fishing",
     blurb: "Cast a line at the camp pond and see what bites.",
     url: "https://fishing.campcuriosity.com",
-    image: "images/fishing.svg",
+    image: "images/fishing.jpg",
     color: "pink",
     status: "live"
   }
