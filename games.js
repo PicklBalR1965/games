@@ -64,14 +64,6 @@ window.CAMP_GAMES = [
     status: "live"
   },
   {
-    name: "Doylestown RC",
-    blurb: "Fly RC planes, jets and helicopters all over Doylestown.",
-    url: "https://picklbalr1965.github.io/doylestown-rc/",
-    image: "images/doylestown-rc.jpg",
-    color: "purple",
-    status: "live"
-  },
-  {
     name: "Fishing",
     blurb: "Cast a line at the camp pond and see what bites.",
     url: "https://fishing.campcuriosity.com",
