@@ -77,6 +77,6 @@ window.CAMP_GAMES = [
     url: "https://fishing.campcuriosity.com",
     image: "images/fishing.svg",
     color: "pink",
-    status: "soon"
+    status: "live"
   }
 ];
