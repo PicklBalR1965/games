@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Camp Curiosity Games</title>
+<meta name="description" content="Every Camp Curiosity game in one place: drive, fly, boat, golf, archery and home run derby. Free to play on phones and computers.">
+<meta name="theme-color" content="#14173a">
+<link rel="canonical" href="https://games.campcuriosity.com/">
+<meta property="og:title" content="Camp Curiosity Games">
+<meta property="og:description" content="Every Camp Curiosity game in one place. Pick a game and press Play.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://games.campcuriosity.com/">
+<meta property="og:image" content="https://games.campcuriosity.com/images/campus-drive.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Camp Games">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #14173a;
+    --night-2: #1f2458;
+    --panel: #262c6b;
+    --ink: #14173a;
+    --paper: #f4f6ff;
+    --soft: #c5cbf5;
+    --red: #ff5d73;
+    --orange: #ff9f1c;
+    --yellow: #ffd23f;
+    --green: #5fd068;
+    --teal: #2ec4b6;
+    --blue: #5aa9ff;
+    --purple: #b892ff;
+    --pink: #ff8fd0;
+    --font: "Fredoka", "Baloo 2", "Nunito", "Trebuchet MS", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font);
+    font-weight: 500;
+    color: var(--paper);
+    background:
+      radial-gradient(900px 500px at 12% -5%, rgba(255, 93, 115, .28), transparent 60%),
+      radial-gradient(900px 520px at 92% 0%, rgba(90, 169, 255, .30), transparent 60%),
+      radial-gradient(1000px 600px at 50% 110%, rgba(46, 196, 182, .22), transparent 60%),
+      var(--night);
+    background-attachment: fixed;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, .10) 1.5px, transparent 1.6px);
+    background-size: 26px 26px;
+  }
+  .wrap {
+    position: relative;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left));
+  }
+
+  /* Header */
+  header { text-align: center; padding: 14px 0 6px; }
+  .badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: var(--panel);
+    border: 2px solid rgba(255, 255, 255, .18);
+    color: var(--yellow);
+    font-weight: 600;
+    font-size: .95rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 14px 0 6px;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 9vw, 5.2rem);
+    line-height: .98;
+    letter-spacing: .01em;
+  }
+  h1 span { display: inline-block; text-shadow: 0 5px 0 rgba(0, 0, 0, .35); }
+  h1 span:nth-child(8n+1) { color: var(--red); }
+  h1 span:nth-child(8n+2) { color: var(--orange); }
+  h1 span:nth-child(8n+3) { color: var(--yellow); }
+  h1 span:nth-child(8n+4) { color: var(--green); }
+  h1 span:nth-child(8n+5) { color: var(--teal); }
+  h1 span:nth-child(8n+6) { color: var(--blue); }
+  h1 span:nth-child(8n+7) { color: var(--purple); }
+  h1 span:nth-child(8n+8) { color: var(--pink); }
+  .tagline { margin: 0 auto; max-width: 34ch; color: var(--soft); font-size: clamp(1.05rem, 3.4vw, 1.35rem); }
+  .lights { display: flex; justify-content: center; gap: 12px; margin: 20px 0 6px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 10px currentColor; color: var(--yellow); animation: blink 1.6s infinite; }
+  .lights i:nth-child(3n+2) { background: var(--red); color: var(--red); animation-delay: .25s; }
+  .lights i:nth-child(3n+3) { background: var(--teal); color: var(--teal); animation-delay: .5s; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+  /* Game grid */
+  .grid {
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  }
+  .card {
+    --accent: var(--yellow);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--night-2);
+    border: 4px solid var(--accent);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 8px 0 rgba(0, 0, 0, .35), 0 18px 34px rgba(0, 0, 0, .35);
+    transition: transform .15s ease;
+  }
+  .card.red { --accent: var(--red); }
+  .card.orange { --accent: var(--orange); }
+  .card.yellow { --accent: var(--yellow); }
+  .card.green { --accent: var(--green); }
+  .card.teal { --accent: var(--teal); }
+  .card.blue { --accent: var(--blue); }
+  .card.purple { --accent: var(--purple); }
+  .card.pink { --accent: var(--pink); }
+  @media (hover: hover) {
+    .card.live:hover { transform: translateY(-5px) rotate(-.6deg); }
+    .card.live:hover .shot img { transform: scale(1.05); }
+  }
+  .shot {
+    display: block;
+    aspect-ratio: 8 / 5;
+    background: var(--panel);
+    overflow: hidden;
+    border-bottom: 4px solid var(--accent);
+  }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+  .body { display: flex; flex-direction: column; flex: 1; gap: 8px; padding: 16px 18px 18px; }
+  .card h2 { margin: 0; font-size: 1.65rem; font-weight: 700; line-height: 1.1; color: #fff; }
+  .card p { margin: 0; flex: 1; color: var(--soft); font-size: 1.05rem; line-height: 1.35; }
+  .play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+    min-height: 60px;
+    padding: 10px 18px;
+    border-radius: 18px;
+    background: var(--accent);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .22), 0 5px 0 rgba(0, 0, 0, .35);
+    transition: transform .08s ease, box-shadow .08s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .play svg { width: 22px; height: 22px; flex: none; }
+  a.play:hover { filter: brightness(1.08); }
+  a.play:active { transform: translateY(4px); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .22), 0 1px 0 rgba(0, 0, 0, .35); }
+  a:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+  .shot:focus-visible { outline-offset: -6px; }
+
+  /* Coming soon */
+  .card.soon { border-style: dashed; }
+  .card.soon .shot img { filter: saturate(.55) brightness(.8); }
+  .card.soon .play { background: var(--panel); color: var(--soft); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .16); font-size: 1.2rem; }
+  .ribbon {
+    position: absolute;
+    top: 16px;
+    left: -6px;
+    padding: 6px 16px 6px 20px;
+    border-radius: 0 999px 999px 0;
+    background: var(--accent);
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, .3);
+  }
+
+  footer { margin-top: 44px; text-align: center; color: var(--soft); font-size: 1rem; }
+  footer a { color: var(--yellow); font-weight: 600; }
+  noscript p { text-align: center; font-size: 1.1rem; }
+  noscript a { color: var(--yellow); }
+
+  @media (max-width: 420px) {
+    .grid { gap: 18px; }
+    .card h2 { font-size: 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lights i { animation: none; }
+    .card, .shot img, .play { transition: none; }
+    .card.live:hover { transform: none; }
+    .card.live:hover .shot img { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">Camp Curiosity</div>
+    <h1 aria-label="Game Arcade"><span aria-hidden="true">G</span><span aria-hidden="true">a</span><span aria-hidden="true">m</span><span aria-hidden="true">e</span> <span aria-hidden="true">A</span><span aria-hidden="true">r</span><span aria-hidden="true">c</span><span aria-hidden="true">a</span><span aria-hidden="true">d</span><span aria-hidden="true">e</span></h1>
+    <p class="tagline">Pick a game and press Play!</p>
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <main>
+    <ul class="grid" id="games" aria-label="Games"></ul>
+    <noscript>
+      <p>Turn on JavaScript to see the game list, or start with <a href="https://drive.campcuriosity.com">Campus Drive</a>.</p>
+    </noscript>
+  </main>
+
+  <footer>
+    <p>Made for campers at <a href="https://campcuriosity.com">Camp Curiosity</a> in Doylestown, PA.</p>
+  </footer>
+</div>
+
+<script src="games.js"></script>
+<script>
+(function () {
+  var COLORS = ["red", "orange", "yellow", "green", "teal", "blue", "purple", "pink"];
+  var PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>';
+  var list = document.getElementById("games");
+  var games = window.CAMP_GAMES || [];
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  games.forEach(function (game, i) {
+    var live = game.status !== "soon";
+    var color = COLORS.indexOf(game.color) >= 0 ? game.color : COLORS[i % COLORS.length];
+    var item = el("li");
+    var card = el("article", "card " + color + (live ? " live" : " soon"));
+
+    var img = el("img");
+    img.src = game.image;
+    img.alt = live ? "" : game.name + " is coming soon";
+    img.width = 800;
+    img.height = 500;
+    img.decoding = "async";
+    if (i > 2) img.loading = "lazy";
+
+    var shot;
+    if (live) {
+      shot = el("a", "shot");
+      shot.href = game.url;
+      shot.setAttribute("aria-label", "Play " + game.name);
+      shot.tabIndex = -1;
+    } else {
+      shot = el("div", "shot");
+    }
+    shot.appendChild(img);
+    card.appendChild(shot);
+
+    if (!live) card.appendChild(el("span", "ribbon", "Coming soon"));
+
+    var body = el("div", "body");
+    body.appendChild(el("h2", "", game.name));
+    body.appendChild(el("p", "", game.blurb));
+
+    var play;
+    if (live) {
+      play = el("a", "play");
+      play.href = game.url;
+      play.innerHTML = PLAY_ICON + "<span>Play</span>";
+      play.setAttribute("aria-label", "Play " + game.name);
+    } else {
+      play = el("span", "play", "Coming soon");
+      play.setAttribute("aria-disabled", "true");
+    }
+    body.appendChild(play);
+    card.appendChild(body);
+    item.appendChild(card);
+    list.appendChild(item);
+  });
+})();
+</script>
+</body>
+</html>
